@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ana Ramírez · Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio de Ana Victoria Ramírez Gómez (Vico), diseñadora digital y audiovisual en Aguascalientes, con estilo de perfil de los 2000.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+/* Layout: perfil de red social de 2005. Barra azul arriba, columna izquierda con foto, datos e intereses; columna derecha con Vico, blurbs, Top 8 y proyectos tipo entradas de blog. Diseño de un solo tema (claro), elegido a propósito. */
+:root{
+  color-scheme:light;
+  --tile-a:#0d6e63;
+  --tile-b:#0a5a51;
+  --page:#ffffff;
+  --ink:#000000;
+  --muted:#555555;
+  --link:#003399;
+  --bar:#003399;
+  --bar-2:#6699cc;
+  --box-line:#6699cc;
+  --box-head:#6699cc;
+  --label:#b1d0f0;
+  --cell:#d5e8fb;
+  --orange:#ff6600;
+  --orange-soft:#ffcc99;
+  --online:#33cc33;
+  --pink:#ff3399;
+  --ui:Verdana, Tahoma, Geneva, Arial, sans-serif;
+  --head:Arial, Helvetica, sans-serif;
+  --pixel:"VT323", "Courier New", monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:var(--ui); font-size:13px; line-height:1.45; color:var(--ink);
+  background-color:var(--tile-a);
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(255,255,255,.35) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 75% 75%, rgba(255,255,255,.25) 0 1px, transparent 1.5px),
+    linear-gradient(45deg, var(--tile-b) 25%, transparent 25%, transparent 75%, var(--tile-b) 75%),
+    linear-gradient(45deg, var(--tile-b) 25%, transparent 25%, transparent 75%, var(--tile-b) 75%);
+  background-size:40px 40px, 40px 40px, 40px 40px, 40px 40px;
+  background-position:0 0, 0 0, 0 0, 20px 20px;
+}
+a{color:var(--link)}
+a:hover{color:var(--orange)}
+:focus-visible{outline:2px dotted var(--orange); outline-offset:2px}
+.page{max-width:860px; margin:0 auto; background:var(--page); border-left:1px solid #000; border-right:1px solid #000; min-height:100vh}
+.pad{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px))}
+
+/* ---------- Barra superior ---------- */
+.topbar{background:var(--bar); color:#fff; padding-block:8px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.logo{font:bold 22px/1 var(--head); letter-spacing:-1px; color:#fff; text-decoration:none}
+.logo span{color:var(--orange-soft); font-weight:normal; font-size:12px; letter-spacing:0; margin-left:6px; font-style:italic}
+.top-right{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.search{display:flex; gap:4px; align-items:center; font-size:11px}
+.search input{font:11px var(--ui); padding:2px 4px; border:1px solid #000; width:130px}
+.search button{font:bold 11px var(--ui); padding:2px 6px; border:1px solid #000; background:#eee; cursor:pointer}
+.lang{display:inline-flex; border:1px solid #000; font:bold 11px var(--ui)}
+.lang button{font:inherit; padding:3px 8px; border:0; cursor:pointer; background:#eee; color:var(--link)}
+.lang button[aria-pressed="true"]{background:var(--orange); color:#fff}
+.navrow{background:var(--bar-2); padding-block:5px; font:bold 11px var(--ui); display:flex; flex-wrap:wrap; gap:4px 0}
+.navrow a{color:#fff; text-decoration:none; padding:0 8px; border-right:1px solid #fff}
+.navrow a:last-child{border-right:0}
+.navrow a:hover{text-decoration:underline; color:#fff}
+.ticker{background:#000; color:var(--online); font:16px/1.4 var(--pixel); overflow:hidden; white-space:nowrap; border-bottom:2px solid var(--orange)}
+.ticker span{display:inline-block; padding-left:100%; animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+[hidden]{display:none!important}
+.navrow a.on{background:var(--bar); text-decoration:none}
+.allproj{display:inline-block; margin-top:10px; padding:5px 10px; background:var(--orange); color:#fff!important; font:bold 12px var(--ui); text-decoration:none; border:1px solid #cc5200}
+.allproj:hover{background:#e65c00}
+.proj-view{padding-block:14px}
+.back{margin:0 0 10px; font-size:12px}
+
+/* ---------- Columnas ---------- */
+.cols{display:grid; grid-template-columns:300px minmax(0,1fr); gap:14px; padding-block:14px}
+@media (max-width:720px){ .cols{grid-template-columns:minmax(0,1fr)} }
+.col{display:flex; flex-direction:column; gap:14px; min-width:0}
+
+/* ---------- Cajas clásicas ---------- */
+.box{border:1px solid var(--box-line)}
+.box-h{background:var(--box-head); color:#fff; font:bold 12px var(--ui); padding:3px 6px}
+.box-h.orange{background:var(--orange)}
+.box-b{padding:8px}
+
+/* Perfil */
+.name{font:bold 22px/1.1 var(--head); margin:0 0 8px; letter-spacing:-.5px}
+.name small{display:block; font:normal 12px var(--ui); color:var(--muted); letter-spacing:0; margin-top:2px}
+.sparkle{background:linear-gradient(90deg, #ff3399, #ff9933, #33cccc, #9966ff, #ff3399); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.profile{display:grid; grid-template-columns:150px minmax(0,1fr); gap:10px}
+@media (max-width:360px){ .profile{grid-template-columns:minmax(0,1fr)} }
+.avatar{width:150px; max-width:100%; aspect-ratio:1; border:1px solid #000; background:linear-gradient(160deg, #33cccc, #0d6e63); display:grid; place-items:center; overflow:hidden}
+.avatar img{width:100%; height:100%; object-fit:cover; display:block}
+.avatar .ini{font:bold 54px var(--head); color:#fff; text-shadow:2px 2px 0 #000}
+.pinfo{font-size:12px; display:flex; flex-direction:column; gap:3px}
+.pinfo .quote{font-style:italic; color:#333; margin-bottom:6px}
+.online{display:inline-flex; align-items:center; gap:4px; font:bold 12px var(--ui); color:#009900; margin-top:6px}
+.online i{width:12px; height:16px; background:var(--online); border-radius:6px 6px 2px 2px; border:1px solid #006600; animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:.2}}
+.viewmy{font-size:11px; margin-top:8px}
+
+/* Contactar */
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.act{display:flex; align-items:center; gap:6px; font:11px var(--ui); color:var(--link); background:none; border:0; padding:4px 2px; cursor:pointer; text-align:left; text-decoration:underline}
+.act b{display:inline-grid; place-items:center; width:18px; height:18px; font-size:11px; color:#fff; background:var(--bar-2); border:1px solid var(--bar); text-decoration:none; flex:none}
+.reveal{margin-top:8px; font-size:12px; background:#ffffcc; border:1px dashed #cc9900; padding:6px; word-break:break-all}
+
+/* Tablas */
+.tbl{width:100%; border-collapse:separate; border-spacing:2px; font-size:12px}
+.tbl th{background:var(--label); color:var(--link); text-align:left; vertical-align:top; padding:5px; width:34%; font-weight:bold}
+.tbl td{background:var(--cell); padding:5px; vertical-align:top}
+
+.counter{display:flex; align-items:center; justify-content:center; gap:8px; font:11px var(--ui); padding:8px}
+.counter span{font:24px/1 var(--pixel); background:#000; color:var(--online); padding:2px 6px; letter-spacing:3px; border:2px inset #777; font-variant-numeric:tabular-nums}
+
+/* ---------- Columna derecha ---------- */
+.network{border:1px solid var(--orange); padding:12px; font:bold 15px var(--head); text-align:center; color:var(--orange)}
+.player{display:flex; align-items:center; gap:10px; background:linear-gradient(#333, #000); color:#fff; padding:8px; border:1px solid #000; font-size:11px}
+.player .play{width:30px; height:30px; border-radius:50%; background:linear-gradient(#ff9933, #ff6600); display:grid; place-items:center; color:#fff; text-decoration:none; font-size:12px; border:1px solid #000; flex:none}
+.player .eq{display:flex; gap:2px; align-items:flex-end; height:18px; margin-left:auto}
+.player .eq i{width:4px; background:var(--online); animation:eq 1s ease-in-out infinite alternate}
+.player .eq i:nth-child(2){animation-delay:-.3s} .player .eq i:nth-child(3){animation-delay:-.6s} .player .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:20%}to{height:100%}}
+.blurb h4{font:bold 13px var(--ui); color:var(--orange); margin:0 0 4px}
+.blurb p{margin:0 0 12px}
+
+/* Vico */
+.vico{display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px; align-items:center}
+@media (max-width:480px){ .vico{grid-template-columns:minmax(0,1fr); justify-items:start} }
+.vico .sig{
+  font:bold 54px/1 "Brush Script MT", "Segoe Script", "Comic Sans MS", cursive;
+  padding:10px 18px; border:2px dashed var(--pink); background:#fff0f7; transform:rotate(-4deg); text-align:center;
+}
+.vico .sig .sparkle{display:inline-block}
+.vico .sig.photo{padding:8px 8px 26px; background:#fff; border:1px solid #999; box-shadow:2px 3px 0 rgba(0,0,0,.25); font:bold 18px/1 "Brush Script MT", "Segoe Script", cursive; color:var(--pink); width:150px; max-width:100%}
+.vico .sig.photo img{display:block; width:100%; aspect-ratio:1; object-fit:cover; margin-bottom:6px}
+.vico p{margin:0 0 8px}
+.vico .facts{margin:0; padding:0; list-style:none; font-size:12px}
+.vico .facts li{padding:2px 0}
+.vico .facts b{color:var(--pink)}
+
+/* Top 8 */
+.top8 .count{font:bold 12px var(--ui); margin:0 0 8px}
+.top8 .count b{color:var(--orange)}
+.friends{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px 8px}
+@media (max-width:480px){ .friends{grid-template-columns:repeat(2, minmax(0,1fr))} }
+.friend{text-align:center; font:11px var(--ui); text-decoration:none; color:var(--link); display:flex; flex-direction:column; gap:4px; min-width:0}
+.friend .thumb{aspect-ratio:1; border:1px solid #000}
+.friend span{overflow-wrap:anywhere; text-decoration:underline}
+
+/* Miniaturas */
+.thumb{position:relative; overflow:hidden; background:#ccc; width:100%; max-width:100%}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.ph{width:100%; height:100%; display:grid; place-items:center; text-align:center; padding:6px; font:bold 12px/1.1 var(--head); color:#fff; text-shadow:1px 1px 0 #000}
+
+/* Proyectos */
+.tabs{display:flex; flex-wrap:wrap; gap:4px; margin-bottom:10px; font-size:11px}
+.tabs button{font:bold 11px var(--ui); padding:3px 8px; cursor:pointer; background:#eee; border:1px solid var(--box-line); color:var(--link)}
+.tabs button[aria-pressed="true"]{background:var(--orange); color:#fff; border-color:#cc5200}
+.entries{display:flex; flex-direction:column; gap:12px}
+.entry{display:grid; grid-template-columns:150px minmax(0,1fr); gap:10px; padding-bottom:12px; border-bottom:1px dashed var(--box-line); scroll-margin-top:10px}
+.entry:last-child{border-bottom:0}
+@media (max-width:480px){ .entry{grid-template-columns:minmax(0,1fr)} }
+.entry .thumb{aspect-ratio:4/3; border:1px solid #000}
+.entry h4{font:bold 14px var(--head); margin:0 0 2px; color:var(--link)}
+.entry .meta{font-size:10px; color:var(--muted); text-transform:uppercase; margin-bottom:4px}
+.entry .meta b{color:var(--orange)}
+.entry p{margin:0 0 6px}
+.entry .q{font-style:italic; color:#663399}
+.entry .rolx{font-size:11px; color:#333}
+.entry .soon{margin:6px 0; aspect-ratio:16/9; max-width:100%; border:1px solid #000; background:#000; color:var(--online); display:grid; place-items:center; align-content:center; text-align:center; font:26px/1.1 var(--pixel); letter-spacing:3px; text-transform:uppercase}
+.entry .soon small{display:block; font-size:16px; letter-spacing:1px; color:#9fe59f; margin-top:4px}
+.entry .sw{display:flex; gap:2px; margin:4px 0 6px; flex-wrap:wrap}
+.entry .sw i{width:16px; height:16px; border:1px solid #000; display:block}
+.entry .vid{margin:6px 0; aspect-ratio:16/9; max-width:100%; border:1px solid #000; background:#000}
+.entry .vid iframe, .entry .vid video{width:100%; height:100%; border:0; display:block}
+.entry .links{font-size:11px; display:flex; gap:10px; flex-wrap:wrap}
+.entry.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,40%{background:#ffff99}100%{background:transparent}}
+.gal{display:grid; grid-template-columns:repeat(auto-fill, minmax(78px, 1fr)); gap:6px; margin:6px 0 8px}
+.gal a, .gal div.gi{display:flex; flex-direction:column; gap:3px; font-size:10px; text-decoration:none; color:var(--link); min-width:0}
+.gal .thumb{aspect-ratio:1; border:1px solid #000}
+.gal span{overflow-wrap:anywhere; text-decoration:underline}
+
+/* Comentarios */
+.comment{display:grid; grid-template-columns:70px minmax(0,1fr); border:1px solid var(--box-line)}
+.comment .who{background:var(--label); padding:6px; text-align:center; font-size:11px}
+.comment .who .mini{width:50px; height:50px; margin:0 auto 4px; border:1px solid #000; background:linear-gradient(160deg, #33cccc, #0d6e63); display:grid; place-items:center; color:#fff; font:bold 18px var(--head); overflow:hidden}
+.comment .who .mini img{width:100%; height:100%; object-fit:cover}
+.comment .msg{background:var(--cell); padding:8px}
+.comment .msg small{color:var(--muted); display:block; margin-bottom:4px}
+
+footer{text-align:center; font-size:10px; color:var(--muted); padding-block:14px; border-top:1px solid var(--box-line)}
+footer a{margin:0 4px}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important}
+  .ticker span{padding-left:0}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>
+    <div class="topbar pad">
+      <a class="logo" href="#perfil">vicospace<span>a place for designs</span></a>
+      <div class="top-right">
+        <form class="search" role="search" id="search-form">
+          <label for="q" style="font-weight:bold" data-i18n="buscar">Buscar:</label>
+          <input id="q" type="search" placeholder="logo, 3D, video…">
+          <button type="submit" id="search-btn" data-i18n="ir">Ir</button>
+        </form>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" id="lang-es" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+    <nav class="navrow pad" aria-label="Principal">
+      <a href="#perfil" data-view="home" data-i18n="nav_inicio">Inicio</a>
+      <a href="#top8">Top 8</a>
+      <a href="#proyectos" data-view="proy" data-i18n="nav_proyectos">Proyectos</a>
+      <a href="#proyectos" data-jump="video">Videos</a>
+      <a href="#intereses" data-i18n="nav_intereses">Intereses</a>
+      <a href="#comentarios" data-i18n="nav_comentarios">Comentarios</a>
+      <a href="#contactar" data-i18n="nav_contacto">Contacto</a>
+    </nav>
+    <div class="ticker" aria-hidden="true"><span data-i18n="ticker">★ Bienvenid@ al perfil de Vico ★ Identidad de marca · Ilustración · 3D · Video ★ Disponible para proyectos freelance y colaboraciones ★</span></div>
+  </header>
+
+  <main class="cols pad" id="perfil">
+    <!-- ===== Columna izquierda ===== -->
+    <div class="col">
+      <div>
+        <h1 class="name"><span class="sparkle" id="p-name">Vico</span> ✦<small id="p-real">Ana Victoria Ramírez Gómez</small></h1>
+        <div class="profile">
+          <div class="avatar" id="avatar"><span class="ini">AR</span></div>
+          <div class="pinfo">
+            <span class="quote" id="p-mood"></span>
+            <span data-i18n="rol1">Diseñadora digital</span>
+            <span data-i18n="rol2">Branding, diseño gráfico, UI y producción audiovisual</span>
+            <span data-i18n="ciudad">Aguascalientes, México</span>
+            <span class="online"><i aria-hidden="true"></i><span data-i18n="online">¡En línea!</span></span>
+            <span style="font-size:10px;color:#555"><span data-i18n="ultima">Última conexión:</span> <span id="lastlogin"></span></span>
+          </div>
+        </div>
+        <div class="viewmy"><span data-i18n="vermis">Ver mis:</span> <a href="#proyectos" data-jump="ilus" data-i18n="ilustraciones">Ilustraciones</a> | <a href="#proyectos" data-jump="video">Videos</a> | <a href="#proyectos" data-jump="marca" data-i18n="marcas">Marcas</a></div>
+      </div>
+
+      <div class="box" id="contactar">
+        <div class="box-h" data-i18n="contactar">Contactar a Ana</div>
+        <div class="box-b">
+          <div class="contact-grid">
+            <button class="act" type="button" id="act-mail"><b aria-hidden="true">✉</b><span data-i18n="act_mail">Enviar mensaje</span></button>
+            <button class="act" type="button" id="act-phone"><b aria-hidden="true">☎</b><span data-i18n="act_phone">Llamar / WhatsApp</span></button>
+            <button class="act" type="button" id="act-top8"><b aria-hidden="true">★</b><span data-i18n="act_top8">Ver Top 8</span></button>
+            <button class="act" type="button" id="act-video"><b aria-hidden="true">▶</b><span data-i18n="act_video">Ver videos</span></button>
+          </div>
+          <div class="reveal" id="reveal" hidden></div>
+        </div>
+      </div>
+
+      <div class="box" id="intereses">
+        <div class="box-h" data-i18n="intereses">Intereses de Ana</div>
+        <table class="tbl" data-i18n="tabla_intereses"></table>
+      </div>
+
+      <div class="box">
+        <div class="box-h" data-i18n="detalles">Detalles de Ana</div>
+        <table class="tbl" data-i18n="tabla_detalles"></table>
+      </div>
+
+      <div class="box">
+        <div class="box-h" data-i18n="escuelas">Escuelas</div>
+        <table class="tbl" data-i18n="tabla_escuelas"></table>
+      </div>
+
+      <div class="box">
+        <div class="counter"><span style="all:unset" data-i18n="contador">Proyectos en el perfil:</span> <span id="counter">000000</span></div>
+      </div>
+    </div>
+
+    <!-- ===== Columna derecha ===== -->
+    <div class="col">
+      <div class="network" data-i18n="red">Vico está en tu red extendida ✦</div>
+
+      <div class="box" id="vico" style="border-color:var(--pink)">
+        <div class="box-h" style="background:var(--pink)" data-i18n="quien">¿Quién es Vico?</div>
+        <div class="box-b vico">
+          <div class="sig" id="vico-sig"><span class="sparkle">Vico</span></div>
+          <div data-i18n="vico_texto"></div>
+        </div>
+      </div>
+
+      <div class="player" id="player">
+        <a class="play" id="player-link" href="#proyectos" aria-label="▶">▶</a>
+        <div><b data-i18n="cancion">Canción del perfil:</b><br><span id="player-title"></span></div>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="box">
+        <div class="box-h orange" data-i18n="blurbs">Blurbs de Ana</div>
+        <div class="box-b blurb" data-i18n="blurbs_texto"></div>
+      </div>
+
+      <div class="box top8" id="top8">
+        <div class="box-h" data-i18n="top8">Top 8 de Ana</div>
+        <div class="box-b">
+          <p class="count" id="count"></p>
+          <div class="friends" id="friends"></div>
+          <p style="text-align:right;margin:0"><a class="allproj" href="#proyectos" data-i18n="ver_todos">Ver todos los proyectos de Ana</a></p>
+        </div>
+      </div>
+
+      <div class="box" id="comentarios">
+        <div class="box-h" data-i18n="comentarios">Comentarios</div>
+        <div class="box-b">
+          <div class="comment">
+            <div class="who"><div class="mini" id="mini">AR</div><a href="#vico">Vico</a></div>
+            <div class="msg"><small id="comment-date"></small><span data-i18n="comentario">¡Gracias por visitar mi perfil! ✨</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Pestaña de proyectos ===== -->
+  <section class="pad proj-view" id="proyectos" hidden>
+    <p class="back"><a href="#perfil" data-i18n="volver">« Volver al perfil</a></p>
+    <div class="box">
+      <div class="box-h" data-i18n="proyectos">Proyectos de Ana</div>
+      <div class="box-b">
+        <div class="tabs" role="group" aria-label="Filtrar proyectos" id="tabs"></div>
+        <div class="entries" id="entries"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pad">
+    <a href="#perfil" data-i18n="nav_inicio">Inicio</a>|<a href="#proyectos" data-i18n="nav_proyectos">Proyectos</a>|<a href="#contactar" data-i18n="nav_contacto">Contacto</a><br>
+    <span data-i18n="footer">© 2026 Ana Victoria Ramírez Gómez · hecho con amor y mucho HTML</span>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   ✏️  EDITA AQUÍ  — Todo el contenido de la página sale de esta sección.
+   ---------------------------------------------------------------------
+   IMÁGENES: pon tus archivos en la carpeta  img/  con el nombre que dice
+   cada proyecto en "img". Si el archivo no existe, se muestra un recuadro
+   de colores en su lugar, así que puedes ir agregándolas poco a poco.
+
+   VIDEOS: lo más fácil es subirlos a YouTube como "No listado" y pegar
+   aquí el ID (lo que va después de  v=  en el enlace). También puedes
+   poner un archivo .mp4 en la carpeta  video/  y escribir su ruta en
+   "video" (mejor si pesa menos de 50 MB).
+
+   INGLÉS: cada proyecto tiene un bloque  en:{ ... }  con su traducción.
+   Si cambias un texto en español, cambia también su versión en inglés.
+
+   ENLACES: "link" abre una página externa (Drive, Behance, etc.).
+   Para no mostrar algo, deja las comillas vacías: ""
+   ===================================================================== */
+
+const PERFIL = {
+  nombre: "Ana Victoria Ramírez Gómez",
+  apodo: "Vico",
+  foto: "img/perfil.png",          // foto principal (donde dice AR)
+  fotoVico: "img/vico.jpg",        // foto de la caja "¿Quién es Vico?"
+  frase: { es: "\"diseño, ilustro, esculpo y edito :)\"", en: "\"I design, illustrate, sculpt and edit :)\"" },
+  correo: "anavramirez1002@gmail.com",
+  telefono: "+52 449 152 5083",
+  cancionDelPerfil: "tower-of-paper"
+};
+
+const PROYECTOS = [
+  { id:"grupo-sit", top8:true, cat:"marca", titulo:"Grupo SIT", tipo:"Identidad de marca", fecha:"Mar – Jun 2026", lugar:"Aguascalientes",
+    rol:"Diseñadora de Identidad Visual y Branding", img:"img/grupo-sit.jpg", colores:["#092063","#224C7A","#347AB8","#1B962E"],
+    texto:"Rediseño de la arquitectura de marca de Grupo SIT y sus tres submarcas: Viaja SIT, Celebra SIT y Alquila SIT. Creé los logotipos, los manuales de identidad y las aplicaciones gráficas. El nuevo símbolo simplifica el globo histórico de la marca y lo integra con las letras SIT.",
+    frase:"“En Grupo SIT, cada experiencia empieza con un sí.”",
+    link:"https://drive.google.com/file/d/1kOc4fW_X4bShWzze6tzjf7p-xJJdkn9A/view", linkTexto:"Ver manual de identidad", youtube:"", video:"",
+    en:{ tipo:"Brand identity", rol:"Visual Identity & Branding Designer", texto:"Redesign of the brand architecture of Grupo SIT and its three sub-brands: Viaja SIT, Celebra SIT and Alquila SIT. I created the logos, identity manuals and graphic applications. The new symbol simplifies the brand's original globe and merges it with the letters SIT.", frase:"“At Grupo SIT, every experience starts with a yes.”", linkTexto:"View brand manual" } },
+
+  { id:"atelier-ad", top8:true, cat:"marca", titulo:"Atelier A&D", tipo:"Identidad de marca", fecha:"Ene – Mar 2026", lugar:"Ciudad de México",
+    rol:"Diseñadora de Identidad Visual y Branding", img:"img/atelier-ad.jpg", colores:["#6E7E6C","#E7B49A","#BD8346","#472F13"],
+    texto:"Identidad visual integral para una firma de belleza y cuidado personal (manos, pies, pestañas y cejas). Entregué logotipo, paleta cromática, sistema tipográfico, manual y plantillas para redes sociales que se aplicaron en Facebook e Instagram. El logotipo usa una tipografía manuscrita dibujada especialmente para la marca, junto con Baskerville.",
+    frase:"“Belleza que se nota. Cuidado que se siente.”",
+    link:"https://drive.google.com/file/d/1lvTsefk6UqmOTK7YyboV7Z1wcDteT0TU/view", linkTexto:"Ver manual de identidad", youtube:"", video:"",
+    en:{ tipo:"Brand identity", rol:"Visual Identity & Branding Designer", texto:"Complete visual identity for a beauty and personal care brand (hands, feet, lashes and brows). I delivered a logo, color palette, type system, brand manual and social media templates that were used on Facebook and Instagram. The logo uses a handwritten typeface drawn specifically for the brand, paired with Baskerville.", frase:"“Beauty you can see. Care you can feel.”", linkTexto:"View brand manual" } },
+
+  { id:"atole", top8:false, cat:"marca", titulo:"Atole", tipo:"Imagen corporativa", fecha:"Mar 2025", lugar:"",
+    img:"img/atole.jpg", colores:["#1f5c2a","#ffd166","#f39a3b"],
+    texto:"Manual de imagen corporativa con matriz geométrica, retículas y aplicaciones en tarjeta, hoja membretada, etiqueta, caja y folder.",
+    frase:"", link:"https://drive.google.com/file/d/1RPWUr3g9h9d3Ini0EO_tLDsaIGiMmHB4/view", linkTexto:"Ver manual", youtube:"", video:"",
+    en:{ tipo:"Corporate identity", texto:"Corporate identity manual with a geometric construction matrix, grids, and applications on business card, letterhead, label, box and folder.", linkTexto:"View manual" } },
+
+  { id:"gaby-marketea", top8:true, cat:"marca", titulo:"Gaby Marketea", tipo:"Identidad corporativa", fecha:"Ene – Dic 2025", lugar:"Aguascalientes",
+    rol:"Diseñadora de Identidad Visual y Branding", img:"img/gaby-marketea.jpg", colores:["#A945B7","#765091"],
+    texto:"Identidad corporativa construida desde cero para una consultora de mercadotecnia digital: logotipo original, manual de marca y aplicaciones gráficas digitales e impresas.",
+    frase:"", link:"https://drive.google.com/file/d/1BYLGSMe0TljaOg97OYWWYoAW9VGIDCDA/view", linkTexto:"Ver diseño", youtube:"", video:"",
+    en:{ tipo:"Corporate identity", rol:"Visual Identity & Branding Designer", texto:"Corporate identity built from scratch for a digital marketing consultancy: original logo, brand manual and digital and print graphic applications.", linkTexto:"View design" } },
+
+  { id:"mis-primeras-constelaciones", top8:true, cat:"ilus", titulo:"Mis Primeras Constelaciones", tipo:"Ilustración editorial · libro infantil", fecha:"Ago – Dic 2025", lugar:"León, Gto.",
+    rol:"Diseñadora Editorial e Ilustradora · Universidad Sistémica de Iberoamérica", img:"img/mis-primeras-constelaciones.jpg", colores:["#1d2b64","#3a4fa0","#f8a9a0"],
+    texto:"Storybook de cuentos y actividades que enseña a niñas y niños a resolver sus propios retos, basado en el libro “ABC de las Constelaciones con Enfoque Centrado en Soluciones” de Gabriel de Velasco. Creé las ilustraciones originales y realicé la maquetación editorial completa, con los archivos finales listos para impresión.",
+    frase:"“Ideal para leer juntos. Perfecto para crecer juntos.”",
+    link:"https://drive.google.com/file/d/1noAytLteS5MIQoQXa6abhKNsRZ6E9KUB/view", linkTexto:"Ver portada", youtube:"", video:"",
+    en:{ tipo:"Editorial illustration · children's book", rol:"Editorial Designer & Illustrator · Universidad Sistémica de Iberoamérica", texto:"A storybook of stories and activities that teaches children to solve their own challenges, based on the book “ABC de las Constelaciones con Enfoque Centrado en Soluciones” by Gabriel de Velasco. I created the original illustrations and did the complete editorial layout, preparing the final files for print.", frase:"“Ideal for reading together. Perfect for growing together.”", linkTexto:"View cover" } },
+
+  { id:"aurora-cd", top8:false, cat:"ilus", titulo:"AURORA · CD", tipo:"Arte de álbum", fecha:"", lugar:"",
+    img:"img/aurora-cd.jpg", colores:["#8fd3ff","#c7a6ff","#ffb3d9","#16131f"],
+    texto:"Propuesta de arte para disco presentada en mockup de CD.",
+    frase:"", link:"https://drive.google.com/file/d/1PqOzRP2BUFS8IY1Z3GMQawy2G01E5xJa/view", linkTexto:"Ver mockup", youtube:"", video:"",
+    en:{ tipo:"Album art", texto:"Album art proposal presented as a CD mockup.", linkTexto:"View mockup" } },
+
+  { id:"merch-bandas", top8:true, cat:"ilus", titulo:"Palaye Royale · ROWMANZ", tipo:"Diseño de merch", fecha:"", lugar:"",
+    img:"img/merch-bandas.jpg", colores:["#000000","#ff3399","#ffffff"],
+    texto:"Propuestas de diseño de playeras para bandas, incluida la serie “Kisses Check” para ROWMANZ.",
+    frase:"", link:"", linkTexto:"", youtube:"", video:"",
+    en:{ tipo:"Merch design", texto:"T-shirt design proposals for bands, including the “Kisses Check” series for ROWMANZ." },
+    galeria:[
+      { titulo:"Palaye Royale · playera", en:"Palaye Royale · T-shirt", img:"img/merch-palaye-royale.jpg", link:"https://drive.google.com/file/d/1-am89Dqy-Spb5Hgbhy7okyhmjUMsJEGP/view" },
+      { titulo:"ROWMANZ · Kisses Check 1", img:"img/merch-rowmanz-1.jpg", link:"https://drive.google.com/file/d/1VmvO3gEwiYEPF56FlGYCuxTHai-PKtda/view" },
+      { titulo:"ROWMANZ · Kisses Check 2", img:"img/merch-rowmanz-2.jpg", link:"https://drive.google.com/file/d/1XefOnwl7mObqu19LiKuyh5hcBg7UAcnP/view" }
+    ] },
+
+  { id:"personajes", top8:false, cat:"ilus", titulo:"Personajes y rediseños", tipo:"Diseño de personajes", fecha:"2026", lugar:"",
+    img:"img/personajes.jpg", colores:["#ffd6e8","#d8ccff","#5b3d8f"],
+    texto:"Diseño de personajes originales y rediseños de personajes de animación con un estilo propio.",
+    frase:"", link:"", linkTexto:"", youtube:"", video:"",
+    en:{ titulo:"Characters & redesigns", tipo:"Character design", texto:"Original character designs and redesigns of animated characters in my own style." },
+    galeria:[
+      { titulo:"Personaje 1", en:"Character 1", img:"img/personaje-1.jpg", link:"https://drive.google.com/file/d/1elikESVgVV0iqe_ql4MawH1jcLH1tbFJ/view" },
+      { titulo:"Personaje 2", en:"Character 2", img:"img/personaje-2.jpg", link:"https://drive.google.com/file/d/1mpB3OOt1u0_Vpq4cOiP6_49-tQ-L9DEn/view" },
+      { titulo:"Pinkie Pie · rediseño", en:"Pinkie Pie · redesign", img:"img/rediseno-pinkie-pie.jpg", link:"https://drive.google.com/file/d/1l19TVM6LjneWF_Qx7We0IZZC_jQMJQC-/view" },
+      { titulo:"Fluttershy · rediseño", en:"Fluttershy · redesign", img:"img/rediseno-fluttershy.jpg", link:"https://drive.google.com/file/d/1uGT_4XuNnWQu7gSzXaeZp46r6SzWSoMh/view" }
+    ] },
+
+  { id:"esculpido-3d", top8:true, cat:"3d", titulo:"Esculpido digital", tipo:"Esculpido 3D", fecha:"2026", lugar:"",
+    img:"img/esculpido-3d.jpg", colores:["#0d1413","#1e4d47","#6fb3a8"],
+    texto:"Escultura digital presentada sin textura, texturizada y en acercamientos de detalle.",
+    frase:"", link:"", linkTexto:"", youtube:"", video:"",
+    en:{ titulo:"Digital sculpture", tipo:"3D sculpting", texto:"Digital sculpture shown untextured, textured and in detail close-ups." },
+    galeria:[
+      { titulo:"Esculpido final", en:"Final sculpt", img:"img/esculpido-1.jpg", link:"https://drive.google.com/file/d/1B_81IyDeeE-VFobZ07c4yMjoNucVJDyB/view" },
+      { titulo:"Sin textura", en:"Untextured", img:"img/esculpido-sin-textura.jpg", link:"https://drive.google.com/file/d/1EiK7upaR5Fpuz39mLOi1_qCrjuhWGJQ2/view" },
+      { titulo:"Acercamiento 1", en:"Close-up 1", img:"img/esculpido-cu-1.jpg", link:"https://drive.google.com/file/d/1ThUhUs0xfegmrF9A5i-1S6iBwNTCmUzI/view" },
+      { titulo:"Acercamiento 2", en:"Close-up 2", img:"img/esculpido-cu-2.jpg", link:"https://drive.google.com/file/d/1YeFWScldXMNZQXHOqI1DVhuKZgxE5g2K/view" }
+    ] },
+
+  { id:"turnaround-3d", top8:false, cat:"3d", titulo:"Videos 3D", tipo:"Animación y modelado 3D", fecha:"2026", lugar:"",
+    img:"img/turnaround-3d.jpg", colores:["#2c3d3a","#6fb3a8"],
+    texto:"Personaje 3D posado, su turnaround de 360° para mostrar el modelo desde todos los ángulos y un ciclo de caminata animado.",
+    frase:"", link:"", linkTexto:"", youtube:"", video:"video/walk-cycle-3d.mp4",
+    en:{ titulo:"3D videos", tipo:"3D animation & modeling", texto:"A posed 3D character, its 360° turnaround showing the model from every angle, and an animated walk cycle." },
+    galeria:[
+      { titulo:"Pose · Miku", img:"img/pose-miku.jpg", link:"https://drive.google.com/file/d/1QWOfUPb3SFxyUWAXvyLXEKVpry4Xov2G/view" },
+      { titulo:"Turnaround 360° (video)", img:"img/turnaround-3d.jpg", link:"https://drive.google.com/file/d/1jR8K2sTy9a9OG0NQ9HZQkIOBEjYzhNDL/view" },
+      { titulo:"Walk cycle (video)", img:"img/walk-cycle-3d.jpg", link:"https://drive.google.com/file/d/1IEHoSJXS33cGAqkauJ9Y2du54pb2ZGw3/view" }
+    ] },
+
+  { id:"apofenia", top8:true, cat:"video", titulo:"APOFENIA", tipo:"Cortometraje de ficción", fecha:"Ene – Dic 2026", lugar:"UT El Retoño",
+    rol:"Directora Creativa y de Producción", pronto:true, img:"img/apofenia.jpg", colores:["#1c4a44","#0f8f7e","#f2b766","#c86b3c"],
+    texto:"Cortometraje de ficción de 12 minutos de la Universidad Tecnológica El Retoño. Dirigí al equipo de producción de 9 integrantes en preproducción, rodaje y postproducción (edición y corrección de color).",
+    frase:"", link:"", linkTexto:"", youtube:"", video:"",
+    en:{ tipo:"Fiction short film", rol:"Creative & Production Director", texto:"A 12-minute fiction short film from Universidad Tecnológica El Retoño. I led a production team of 9 through pre-production, shooting and post-production (editing and color grading)." } },
+
+  { id:"tower-of-paper", top8:true, cat:"video", titulo:"Tower of Paper", tipo:"Lyric video", fecha:"Oct 2026", lugar:"",
+    img:"img/tower-of-paper.jpg", colores:["#f4efe6","#e8e0d2","#2b2420"],
+    texto:"Video con letra animada para una canción.",
+    frase:"", link:"https://drive.google.com/file/d/1QHfUb7YqGzF43TM8wXIrInW73nCSzZqo/view", linkTexto:"Ver video", youtube:"", video:"",
+    en:{ tipo:"Lyric video", texto:"Animated lyric video for a song.", linkTexto:"Watch video" } },
+
+  { id:"reel-lpda", top8:false, cat:"video", titulo:"Promotional Reel · LPDA", tipo:"Edición · promocional", fecha:"Sep 2026", lugar:"",
+    img:"img/reel-lpda.jpg", colores:["#ff6b6b","#ffb36b","#6bcbff"],
+    texto:"Reel promocional editado para LPDA.",
+    frase:"", link:"https://drive.google.com/file/d/1jVCFGUYdaxMcwKKkuLgoBJkMkqvz7ktt/view", linkTexto:"Ver video", youtube:"", video:"",
+    en:{ tipo:"Editing · promo", texto:"Promotional reel edited for LPDA.", linkTexto:"Watch video" } },
+
+  { id:"product-ad-vico", top8:false, cat:"video", titulo:"Product AD #3", tipo:"Publicidad", fecha:"Sep 2026", lugar:"",
+    img:"img/product-ad-vico.jpg", colores:["#2b2b2b","#ffd5a8"],
+    texto:"Anuncio de producto: grabación y edición.",
+    frase:"", link:"https://drive.google.com/file/d/11zJglvp3OgWbJ4yqsZTCruQbmw3CVJaq/view", linkTexto:"Ver video", youtube:"", video:"",
+    en:{ tipo:"Advertising", texto:"Product ad: shooting and editing.", linkTexto:"Watch video" } },
+
+  { id:"forgetting-their-faces", top8:false, cat:"video", titulo:"Forgetting their faces", tipo:"Edición", fecha:"Nov 2026", lugar:"",
+    img:"img/forgetting-their-faces.jpg", colores:["#2a1f3d","#5b3d8f"],
+    texto:"Re-edición de una pieza audiovisual.",
+    frase:"", link:"https://drive.google.com/file/d/1voZ-HuiTRHlLp8-qqTvD9hjM01MuST3L/view", linkTexto:"Ver video", youtube:"", video:"",
+    en:{ tipo:"Editing", texto:"Re-edit of an audiovisual piece.", linkTexto:"Watch video" } },
+
+  { id:"miasma", top8:false, cat:"video", titulo:"miasma", tipo:"Video", fecha:"Ene 2026", lugar:"",
+    img:"img/miasma.jpg", colores:["#0c120b","#213320","#6e9d5a"],
+    texto:"Pieza audiovisual realizada como trabajo escolar.",
+    frase:"", link:"https://drive.google.com/file/d/1zN_2SGVVUikS8PbRJAuY-aEy3qjbGPsV/view", linkTexto:"Ver video", youtube:"", video:"",
+    en:{ tipo:"Video", texto:"Audiovisual piece made as a school project.", linkTexto:"Watch video" } }
+];
+
+/* Textos fijos de la página en los dos idiomas */
+const TEXTOS = {
+  es: {
+    buscar:"Buscar:", ir:"Ir", nav_inicio:"Inicio", nav_proyectos:"Proyectos", nav_intereses:"Intereses", nav_comentarios:"Comentarios", nav_contacto:"Contacto",
+    ticker:"★ Bienvenid@ al perfil de Vico ★ Identidad de marca · Ilustración · 3D · Video ★ Disponible para proyectos freelance y colaboraciones ★",
+    rol1:"Diseñadora digital", rol2:"Branding, diseño gráfico, UI y producción audiovisual", ciudad:"Aguascalientes, México", online:"¡En línea!", ultima:"Última conexión:",
+    vermis:"Ver mis:", ilustraciones:"Ilustraciones", marcas:"Marcas",
+    contactar:"Contactar a Ana", act_mail:"Enviar mensaje", act_phone:"Llamar / WhatsApp", act_top8:"Ver Top 8", act_video:"Ver videos",
+    correo:"Correo", telefono:"Teléfono / WhatsApp", copiar:"copiar", copiado:"¡copiado!", seleccionado:"seleccionado",
+    intereses:"Intereses de Ana",
+    tabla_intereses:"<tr><th>Especialidades</th><td>Branding e identidad visual, diseño gráfico, diseño editorial, ilustración digital, diseño de interfaces (UI), edición de video, motion graphics, animación, storyboard, modelado y texturizado 3D</td></tr><tr><th>Software</th><td>Adobe Illustrator, Adobe Photoshop, Adobe InDesign, Figma, Canva, DaVinci Resolve, Adobe After Effects, Blender, Adobe Substance 3D, Microsoft Office, Google Workspace</td></tr><tr><th>Habilidades</th><td>Dirección creativa, coordinación de equipos, gestión de proyectos, guionismo y narrativa visual</td></tr><tr><th>Idiomas</th><td>Español (lengua materna), Inglés B2 (intermedio alto) · certificación CENNI</td></tr>",
+    detalles:"Detalles de Ana",
+    tabla_detalles:"<tr><th>Estado</th><td>Estudiante de licenciatura</td></tr><tr><th>Aquí para</th><td>Proyectos freelance, prácticas, colaboraciones</td></tr><tr><th>Ciudad</th><td>Aguascalientes, México</td></tr><tr><th>Certificaciones</th><td>CENNI inglés · British Council (2025)<br><a href='https://drive.google.com/file/d/1SwLaE9-EE50lq67JZBm3zRc7xT5Y357z/view' target='_blank' rel='noopener'>Ver certificado »</a><br><br>White Belt Lean Six Sigma (2024)<br><a href='https://drive.google.com/file/d/11GTneHPkhFGsxu2KUEFeYAqqdZZ3sF1b/view' target='_blank' rel='noopener'>Ver certificado »</a></td></tr>",
+    escuelas:"Escuelas",
+    tabla_escuelas:"<tr><th>Ene 2026 – Actualidad</th><td><b>Lic. en Diseño y Producción de Medios Audiovisuales</b><br>Universidad Tecnológica El Retoño · egreso previsto abril 2027<br>Materias clave: Identidad Visual, Modelado 3D, Diseño de Interfaz Gráfica (UI), Producción Audiovisual y Gestión Creativa</td></tr><tr><th>Sep 2023 – Dic 2025</th><td><b>TSU en Diseño Digital (Área Animación)</b><br>Universidad Tecnológica El Retoño · Aguascalientes<br>Materias clave: Imagen Digital Animada, Animación 3D, Edición de Audio y Video, Guionismo y Storyboard, Fotografía Digital e Ilustración</td></tr><tr><th>Sep 2020 – Ago 2023</th><td><b>Técnico en Ofimática</b><br>CBTis No. 168 – Francisco I. Madero · Aguascalientes</td></tr>",
+    contador:"Proyectos en el perfil:",
+    red:"Vico está en tu red extendida ✦", quien:"¿Quién es Vico?",
+    vico_texto:"<p>Me llamo <b>Ana Victoria</b>, pero me dicen <b>Vico</b>. Es el nombre con el que firmo mi trabajo: si ves “Vico” en unos créditos, un video o una ilustración, soy yo ✦</p><ul class='facts'><li><b>Nombre:</b> Ana Victoria Ramírez Gómez</li><li><b>Apodo:</b> Vico</li><li><b>Firma:</b> ✦ Vico ✦</li></ul>",
+    cancion:"Canción del perfil:",
+    blurbs:"Blurbs de Ana",
+    blurbs_texto:"<h4>Sobre mí:</h4><p>Soy diseñadora de identidad visual y branding, con experiencia en desarrollar sistemas de identidad y llevar proyectos creativos de principio a fin. He creado identidades de marca para una firma de belleza, Grupo SIT y sus tres submarcas, y una consultora de mercadotecnia digital.</p><p>Me gradué como TSU en Diseño Digital (Área Animación) y ahora curso la licenciatura en Diseño y Producción de Medios Audiovisuales, con egreso previsto en abril de 2027. También hago ilustración, edición de video, motion graphics y modelado 3D, y dirigí el cortometraje APOFENIA.</p><h4>A quién me gustaría conocer:</h4><p>Marcas, estudios, agencias y bandas que necesiten identidad visual, ilustración, piezas 3D o video. Si tienes un proyecto, ¡mándame mensaje!</p>",
+    top8:"Top 8 de Ana", count:"Ana tiene <b>{n}</b> proyectos.", ver_todos:"Ver todos los proyectos de Ana",
+    proyectos:"Proyectos de Ana", todo:"Todo", cats:{ marca:"Identidad", ilus:"Ilustración", "3d":"3D", video:"Video" },
+    youtube:"Ver en YouTube", ver_mas:"Ver más",
+    comentarios:"Comentarios",
+    comentario:"¡Gracias por visitar mi perfil! ✨ Si te gustó algo de lo que ves o quieres cotizar un proyecto, escríbeme. Respondo rápido :)",
+    footer:"© 2026 Ana Victoria Ramírez Gómez · hecho con amor y mucho HTML",
+    placeholder:"logo, 3D, video…", locale:"es-MX", volver:"« Volver al perfil", rol:"Rol:", pronto:"▶ Próximamente", pronto2:"el cortometraje se estrena pronto"
+  },
+  en: {
+    buscar:"Search:", ir:"Go", nav_inicio:"Home", nav_proyectos:"Projects", nav_intereses:"Interests", nav_comentarios:"Comments", nav_contacto:"Contact",
+    ticker:"★ Welcome to Vico's profile ★ Brand identity · Illustration · 3D · Video ★ Available for freelance projects and collaborations ★",
+    rol1:"Digital designer", rol2:"Branding, graphic design, UI and audiovisual production", ciudad:"Aguascalientes, Mexico", online:"Online now!", ultima:"Last login:",
+    vermis:"View my:", ilustraciones:"Illustrations", marcas:"Brands",
+    contactar:"Contacting Ana", act_mail:"Send message", act_phone:"Call / WhatsApp", act_top8:"View Top 8", act_video:"Watch videos",
+    correo:"Email", telefono:"Phone / WhatsApp", copiar:"copy", copiado:"copied!", seleccionado:"selected",
+    intereses:"Ana's Interests",
+    tabla_intereses:"<tr><th>Specialties</th><td>Branding and visual identity, graphic design, editorial design, digital illustration, UI design, video editing, motion graphics, animation, storyboarding, 3D modeling and texturing</td></tr><tr><th>Software</th><td>Adobe Illustrator, Adobe Photoshop, Adobe InDesign, Figma, Canva, DaVinci Resolve, Adobe After Effects, Blender, Adobe Substance 3D, Microsoft Office, Google Workspace</td></tr><tr><th>Skills</th><td>Creative direction, team coordination, project management, scriptwriting and visual storytelling</td></tr><tr><th>Languages</th><td>Spanish (native), English B2 (upper intermediate) · CENNI certified</td></tr>",
+    detalles:"Ana's Details",
+    tabla_detalles:"<tr><th>Status</th><td>Undergraduate student</td></tr><tr><th>Here for</th><td>Freelance projects, internships, collaborations</td></tr><tr><th>City</th><td>Aguascalientes, Mexico</td></tr><tr><th>Certifications</th><td>CENNI English · British Council (2025)<br><a href='https://drive.google.com/file/d/1SwLaE9-EE50lq67JZBm3zRc7xT5Y357z/view' target='_blank' rel='noopener'>View certificate »</a><br><br>Lean Six Sigma White Belt (2024)<br><a href='https://drive.google.com/file/d/11GTneHPkhFGsxu2KUEFeYAqqdZZ3sF1b/view' target='_blank' rel='noopener'>View certificate »</a></td></tr>",
+    escuelas:"Schools",
+    tabla_escuelas:"<tr><th>Jan 2026 – Present</th><td><b>B.A. in Audiovisual Media Design and Production</b><br>Universidad Tecnológica El Retoño · expected graduation April 2027<br>Key courses: Visual Identity, 3D Modeling, Graphic Interface Design (UI), Audiovisual Production and Creative Management</td></tr><tr><th>Sep 2023 – Dec 2025</th><td><b>Associate Degree (TSU) in Digital Design (Animation track)</b><br>Universidad Tecnológica El Retoño · Aguascalientes<br>Key courses: Animated Digital Imaging, 3D Animation, Audio and Video Editing, Scriptwriting and Storyboarding, Digital Photography and Illustration</td></tr><tr><th>Sep 2020 – Aug 2023</th><td><b>Office Technology Technician</b><br>CBTis No. 168 – Francisco I. Madero · Aguascalientes</td></tr>",
+    contador:"Projects on profile:",
+    red:"Vico is in your extended network ✦", quien:"Who is Vico?",
+    vico_texto:"<p>My name is <b>Ana Victoria</b>, but people call me <b>Vico</b>. It's the name I sign my work with: if you see “Vico” in the credits, a video or an illustration, that's me ✦</p><ul class='facts'><li><b>Name:</b> Ana Victoria Ramírez Gómez</li><li><b>Nickname:</b> Vico</li><li><b>Signature:</b> ✦ Vico ✦</li></ul>",
+    cancion:"Profile song:",
+    blurbs:"Ana's Blurbs",
+    blurbs_texto:"<h4>About me:</h4><p>I'm a visual identity and branding designer with experience building identity systems and taking creative projects from start to finish. I've created brand identities for a beauty brand, Grupo SIT and its three sub-brands, and a digital marketing consultancy.</p><p>I graduated with an Associate Degree (TSU) in Digital Design (Animation track) and I'm now studying for a B.A. in Audiovisual Media Design and Production, expected April 2027. I also do illustration, video editing, motion graphics and 3D modeling, and I directed the short film APOFENIA.</p><h4>Who I'd like to meet:</h4><p>Brands, studios, agencies and bands that need visual identity, illustration, 3D pieces or video. If you have a project, send me a message!</p>",
+    top8:"Ana's Top 8", count:"Ana has <b>{n}</b> projects.", ver_todos:"View all of Ana's projects",
+    proyectos:"Ana's Projects", todo:"All", cats:{ marca:"Identity", ilus:"Illustration", "3d":"3D", video:"Video" },
+    youtube:"Watch on YouTube", ver_mas:"See more",
+    comentarios:"Comments",
+    comentario:"Thanks for visiting my profile! ✨ If you liked something here or want a quote for a project, write to me. I reply fast :)",
+    footer:"© 2026 Ana Victoria Ramírez Gómez · made with love and a lot of HTML",
+    placeholder:"logo, 3D, video…", locale:"en-US", volver:"« Back to profile", rol:"Role:", pronto:"▶ Coming soon", pronto2:"the short film premieres soon"
+  }
+};
+/* ======================  FIN DE LO QUE SE EDITA  ====================== */
+
+
+(function(){
+  var lang = "es", filtro = "all";
+  try { var saved = localStorage.getItem("idioma"); if (saved === "en" || saved === "es") lang = saved; } catch(e){}
+
+  function T(k){ return TEXTOS[lang][k]; }
+  function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  var MESES = { Ene:"Jan", Abr:"Apr", Ago:"Aug", Dic:"Dec" };
+  // Devuelve el campo en el idioma activo (si falta la traducción, usa el español)
+  function F(p, k){
+    if (lang === "en"){
+      if (p.en && p.en[k]) return p.en[k];
+      if (k === "fecha" && p.fecha) return p.fecha.replace(/\b(Ene|Abr|Ago|Dic)\b/g, function(m){ return MESES[m]; });
+    }
+    return p[k] || "";
+  }
+
+  function placeholder(p){
+    var c = p.colores && p.colores.length ? p.colores : ["#6699cc","#003399"];
+    var stops = c.map(function(col, i){ return col + " " + (i*100/c.length) + "% " + ((i+1)*100/c.length) + "%"; }).join(", ");
+    var d = el("div", "ph", esc(p.titulo));
+    d.style.background = "linear-gradient(135deg, " + stops + ")";
+    return d;
+  }
+  function thumb(p){
+    var t = el("div", "thumb");
+    if (p.img){
+      var img = new Image(); img.alt = p.titulo; img.loading = "lazy";
+      img.onerror = function(){ img.replaceWith(placeholder(p)); };
+      img.src = p.img; t.appendChild(img);
+    } else t.appendChild(placeholder(p));
+    return t;
+  }
+
+  // Fotos de perfil (AR y Vico): se usan solo si el archivo existe
+  if (PERFIL.foto){
+    ["avatar","mini"].forEach(function(id){
+      var box = document.getElementById(id);
+      var img = new Image(); img.alt = PERFIL.nombre;
+      img.onload = function(){ box.innerHTML = ""; box.appendChild(img); };
+      img.src = PERFIL.foto;
+    });
+  }
+  if (PERFIL.fotoVico){
+    var vimg = new Image(); vimg.alt = PERFIL.apodo;
+    vimg.onload = function(){
+      var sig = document.getElementById("vico-sig");
+      sig.className = "sig photo"; sig.innerHTML = ""; sig.appendChild(vimg);
+      sig.appendChild(el("span", null, "✦ " + esc(PERFIL.apodo) + " ✦"));
+    };
+    vimg.src = PERFIL.fotoVico;
+  }
+  document.getElementById("p-name").textContent = PERFIL.apodo || PERFIL.nombre;
+  document.getElementById("p-real").textContent = PERFIL.apodo ? PERFIL.nombre : "";
+  document.getElementById("counter").textContent = String(PROYECTOS.length).padStart(6, "0");
+
+  var friends = document.getElementById("friends"), entries = document.getElementById("entries"), tabs = document.getElementById("tabs");
+
+  function render(){
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(n){ var v = T(n.dataset.i18n); if (v != null) n.innerHTML = v; });
+    document.getElementById("q").placeholder = T("placeholder");
+    document.getElementById("p-mood").textContent = PERFIL.frase[lang];
+    var fecha = new Date().toLocaleDateString(T("locale"), { day:"2-digit", month:"2-digit", year:"numeric" });
+    document.getElementById("lastlogin").textContent = fecha;
+    document.getElementById("comment-date").textContent = fecha;
+    document.getElementById("count").innerHTML = T("count").replace("{n}", PROYECTOS.length);
+    document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    document.getElementById("reveal").hidden = true;
+
+    // Top 8
+    friends.innerHTML = "";
+    PROYECTOS.filter(function(p){ return p.top8; }).slice(0, 8).forEach(function(p){
+      var a = el("a", "friend"); a.href = "#p-" + p.id;
+      a.appendChild(thumb(p));
+      a.appendChild(el("span", null, esc(F(p, "titulo"))));
+      a.addEventListener("click", function(){ setFilter("all"); });
+      friends.appendChild(a);
+    });
+
+    // Entradas
+    entries.innerHTML = "";
+    PROYECTOS.forEach(function(p){
+      var art = el("article", "entry"); art.id = "p-" + p.id; art.dataset.cat = p.cat;
+      art.dataset.search = [p.titulo, F(p,"titulo"), F(p,"tipo"), F(p,"texto"), F(p,"rol"), T("cats")[p.cat]].join(" ").toLowerCase();
+      art.appendChild(thumb(p));
+      var body = el("div");
+      body.appendChild(el("h4", null, esc(F(p, "titulo"))));
+      var meta = [ "<b>" + esc(F(p, "tipo")) + "</b>" ]; if (p.fecha) meta.push(esc(F(p, "fecha"))); if (p.lugar) meta.push(esc(p.lugar));
+      body.appendChild(el("div", "meta", meta.join(" · ")));
+      body.appendChild(el("p", null, esc(F(p, "texto"))));
+      if (F(p, "rol")) body.appendChild(el("p", "rolx", "<b>" + T("rol") + "</b> " + esc(F(p, "rol"))));
+      if (F(p, "frase")) body.appendChild(el("p", "q", esc(F(p, "frase"))));
+      if (p.cat === "marca" && p.colores){
+        var sw = el("div", "sw"); sw.setAttribute("aria-label", p.colores.join(", "));
+        p.colores.forEach(function(c){ var i = el("i"); i.style.background = c; i.title = c; sw.appendChild(i); });
+        body.appendChild(sw);
+      }
+      if (p.galeria && p.galeria.length){
+        var g = el("div", "gal");
+        p.galeria.forEach(function(it){
+          var name = (lang === "en" && it.en) ? it.en : it.titulo;
+          var a = el(it.link ? "a" : "div", it.link ? null : "gi");
+          if (it.link){ a.href = it.link; a.target = "_blank"; a.rel = "noopener"; }
+          a.appendChild(thumb({ titulo: name, img: it.img, colores: p.colores }));
+          a.appendChild(el("span", null, esc(name)));
+          g.appendChild(a);
+        });
+        body.appendChild(g);
+      }
+      if (p.youtube){
+        var v = el("div", "vid");
+        v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(p.youtube) + '" title="' + esc(p.titulo) + '" allowfullscreen loading="lazy"></iframe>';
+        body.appendChild(v);
+      } else if (p.video){
+        var v2 = el("div", "vid");
+        var vid = document.createElement("video");
+        vid.controls = true; vid.preload = "metadata"; vid.loop = true; vid.muted = true; vid.playsInline = true;
+        vid.addEventListener("error", function(){ v2.remove(); }); // si el archivo aún no está, no deja un reproductor vacío
+        vid.src = p.video;
+        v2.appendChild(vid); body.appendChild(v2);
+      }
+      if (p.pronto && !p.youtube && !p.video) body.appendChild(el("div", "soon", "<div>" + T("pronto") + "<small>" + T("pronto2") + "</small></div>"));
+      var links = el("div", "links");
+      if (p.youtube) links.innerHTML += '<a href="https://youtu.be/' + encodeURIComponent(p.youtube) + '" target="_blank" rel="noopener">' + T("youtube") + ' »</a>';
+      if (p.link) links.innerHTML += '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(F(p, "linkTexto") || T("ver_mas")) + ' »</a>';
+      body.appendChild(links);
+      art.appendChild(body);
+      entries.appendChild(art);
+    });
+
+    // Filtros
+    tabs.innerHTML = "";
+    [["all", T("todo")]].concat(Object.keys(T("cats")).map(function(k){ return [k, T("cats")[k]]; })).forEach(function(o){
+      var n = o[0] === "all" ? PROYECTOS.length : PROYECTOS.filter(function(p){ return p.cat === o[0]; }).length;
+      var b = el("button", null, esc(o[1]) + " (" + n + ")"); b.type = "button"; b.id = "tab-" + o[0]; b.dataset.f = o[0];
+      b.addEventListener("click", function(){ setFilter(o[0]); });
+      tabs.appendChild(b);
+    });
+    setFilter(filtro);
+
+    // Reproductor
+    var song = PROYECTOS.filter(function(p){ return p.id === PERFIL.cancionDelPerfil; })[0];
+    if (song) document.getElementById("player-title").textContent = F(song, "titulo") + " · " + F(song, "tipo").toLowerCase();
+  }
+
+  function setFilter(f, query){
+    filtro = f;
+    tabs.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.f === f)); });
+    entries.querySelectorAll(".entry").forEach(function(e){
+      e.hidden = !((f === "all" || e.dataset.cat === f) && (!query || e.dataset.search.indexOf(query) !== -1));
+    });
+  }
+  function flash(id){
+    var e = document.getElementById("p-" + id); if (!e) return;
+    e.classList.remove("flash"); void e.offsetWidth; e.classList.add("flash");
+  }
+
+  // Botón de idioma
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){
+      lang = b.dataset.lang;
+      try { localStorage.setItem("idioma", lang); } catch(e){}
+      render();
+    });
+  });
+
+  document.querySelectorAll("[data-jump]").forEach(function(a){
+    a.addEventListener("click", function(){ setFilter(a.dataset.jump); });
+  });
+  document.getElementById("search-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    setFilter("all", document.getElementById("q").value.trim().toLowerCase());
+    goProjects();
+  });
+  var song = PROYECTOS.filter(function(p){ return p.id === PERFIL.cancionDelPerfil; })[0];
+  if (song){
+    var pl = document.getElementById("player-link");
+    pl.href = "#p-" + song.id;
+    pl.addEventListener("click", function(){ setFilter("all"); });
+  }
+
+  // Contactar
+  var reveal = document.getElementById("reveal");
+  function show(labelKey, value){
+    reveal.hidden = false;
+    reveal.innerHTML = "<b>" + esc(T(labelKey)) + ":</b> <span id='reveal-val'>" + esc(value) + "</span> <button type='button' class='act' id='reveal-copy' style='display:inline;padding:0 4px'>" + T("copiar") + "</button>";
+    document.getElementById("reveal-copy").addEventListener("click", function(){
+      var btn = this, node = document.getElementById("reveal-val");
+      function sel(){ var r = document.createRange(); r.selectNodeContents(node); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = T("seleccionado"); }
+      try { navigator.clipboard.writeText(value).then(function(){ btn.textContent = T("copiado"); }, sel); } catch(e){ sel(); }
+    });
+  }
+  document.getElementById("act-mail").addEventListener("click", function(){ show("correo", PERFIL.correo); });
+  document.getElementById("act-phone").addEventListener("click", function(){ show("telefono", PERFIL.telefono); });
+  document.getElementById("act-top8").addEventListener("click", function(){ document.getElementById("top8").scrollIntoView({ behavior:"smooth" }); });
+  document.getElementById("act-video").addEventListener("click", function(){ setFilter("video"); goProjects(); });
+
+  // Pestañas: Inicio (perfil) y Proyectos, controladas por el # de la dirección
+  function showView(v){
+    document.getElementById("perfil").hidden = (v !== "home");
+    document.getElementById("proyectos").hidden = (v !== "proy");
+    document.querySelectorAll(".navrow a[data-view]").forEach(function(a){ a.classList.toggle("on", a.dataset.view === v); });
+  }
+  function goProjects(){
+    if (location.hash !== "#proyectos") location.hash = "proyectos"; else window.scrollTo(0, 0);
+  }
+  function route(){
+    var h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch(e){}
+    if (h === "proyectos" || h.indexOf("p-") === 0){
+      showView("proy");
+      var t = h.indexOf("p-") === 0 ? document.getElementById(h) : null;
+      if (t){ if (t.hidden) setFilter("all"); t.scrollIntoView(); flash(h.slice(2)); }
+      else window.scrollTo(0, 0);
+    } else {
+      showView("home");
+      var a = (h && h !== "perfil") ? document.getElementById(h) : null;
+      if (a) a.scrollIntoView(); else window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener("hashchange", route);
+
+  render();
+  route();
+})();
+</script>
+</body>
+</html>
