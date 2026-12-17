@@ -1,0 +1,4 @@
+Sube TODO el contenido de esta carpeta a la raíz de tu repo vizco8/portfolio.vizco
+(arrastra los archivos en GitHub > Add file > Upload files) y acepta reemplazar los existentes.
+Incluye: index.html, perfil.png, vico.jpg y las 31 páginas del libro (versión ligera de ~100 KB c/u).
+Después espera 1-2 minutos y recarga con Ctrl+F5.

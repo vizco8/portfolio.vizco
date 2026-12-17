@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ana Ramírez · Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Portfolio de Ana Victoria Ramírez Gómez (Vico), diseñadora digital y audiovisual en Aguascalientes, con estilo de perfil de los 2000.">
@@ -203,6 +203,20 @@ footer a{margin:0 4px}
   *{animation:none!important}
   .ticker span{padding-left:0}
 }
+
+/* ---------- Libro interactivo (Mis Primeras Constelaciones) ---------- */
+.entry .libro{margin:10px 0 12px; padding:8px; border:2px solid #000; background:#dbe9ff; display:flex; flex-direction:column; align-items:center; gap:8px; min-width:0}
+.entry .libro h5{margin:0; font:16px/1 var(--pixel); letter-spacing:1px; text-transform:uppercase}
+.vico-book-stage{width:100%; min-height:200px; display:flex; justify-content:center}
+.vico-book-page{position:relative; background:#fffdf7; box-shadow:0 4px 16px rgba(0,0,0,.25); overflow:hidden; box-sizing:border-box}
+.vico-book-page img{width:100%; height:100%; object-fit:contain; display:block; user-select:none; -webkit-user-drag:none}
+.vico-book-page .faltante{width:100%; height:100%; display:grid; place-content:center; text-align:center; gap:4px; padding:10px; background:repeating-linear-gradient(45deg,#fffdf7,#fffdf7 10px,#f1ecd9 10px,#f1ecd9 20px); font:14px/1.2 var(--pixel); color:#555}
+.vico-book-page .faltante small{font:10px/1.3 monospace; word-break:break-all; color:#888}
+.libro-controles{display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; font-size:12px}
+.libro-controles button{font:inherit; padding:4px 10px; border:2px outset #ccc; background:#eee; cursor:pointer}
+.libro-controles button:active{border-style:inset}
+.libro-controles button:disabled{opacity:.5; cursor:default}
+.libro-simple{width:100%; max-width:420px; aspect-ratio:3/4}
 </style>
 </head>
 <body>
@@ -349,6 +363,7 @@ footer a{margin:0 4px}
   </footer>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
 /* =====================================================================
    ✏️  EDITA AQUÍ  — Todo el contenido de la página sale de esta sección.
@@ -372,8 +387,8 @@ footer a{margin:0 4px}
 const PERFIL = {
   nombre: "Ana Victoria Ramírez Gómez",
   apodo: "Vico",
-  foto: "img/perfil.png",          // foto principal (donde dice AR)
-  fotoVico: "img/vico.jpg",        // foto de la caja "¿Quién es Vico?"
+  foto: "perfil.png",          // foto principal (donde dice AR)
+  fotoVico: "vico.jpg",        // foto de la caja "¿Quién es Vico?"
   frase: { es: "\"diseño, ilustro, esculpo y edito :)\"", en: "\"I design, illustrate, sculpt and edit :)\"" },
   correo: "anavramirez1002@gmail.com",
   telefono: "+52 449 152 5083",
@@ -407,7 +422,7 @@ const PROYECTOS = [
     frase:"", link:"https://drive.google.com/file/d/1BYLGSMe0TljaOg97OYWWYoAW9VGIDCDA/view", linkTexto:"Ver diseño", youtube:"", video:"",
     en:{ tipo:"Corporate identity", rol:"Visual Identity & Branding Designer", texto:"Corporate identity built from scratch for a digital marketing consultancy: original logo, brand manual and digital and print graphic applications.", linkTexto:"View design" } },
 
-  { id:"mis-primeras-constelaciones", top8:true, cat:"ilus", titulo:"Mis Primeras Constelaciones", tipo:"Ilustración editorial · libro infantil", fecha:"Ago – Dic 2025", lugar:"León, Gto.",
+  { id:"mis-primeras-constelaciones", libro:true, top8:true, cat:"ilus", titulo:"Mis Primeras Constelaciones", tipo:"Ilustración editorial · libro infantil", fecha:"Ago – Dic 2025", lugar:"León, Gto.",
     rol:"Diseñadora Editorial e Ilustradora · Universidad Sistémica de Iberoamérica", img:"img/mis-primeras-constelaciones.jpg", colores:["#1d2b64","#3a4fa0","#f8a9a0"],
     texto:"Storybook de cuentos y actividades que enseña a niñas y niños a resolver sus propios retos, basado en el libro “ABC de las Constelaciones con Enfoque Centrado en Soluciones” de Gabriel de Velasco. Creé las ilustraciones originales y realicé la maquetación editorial completa, con los archivos finales listos para impresión.",
     frase:"“Ideal para leer juntos. Perfecto para crecer juntos.”",
@@ -530,7 +545,8 @@ const TEXTOS = {
     comentarios:"Comentarios",
     comentario:"¡Gracias por visitar mi perfil! ✨ Si te gustó algo de lo que ves o quieres cotizar un proyecto, escríbeme. Respondo rápido :)",
     footer:"© 2026 Ana Victoria Ramírez Gómez · hecho con amor y mucho HTML",
-    placeholder:"logo, 3D, video…", locale:"es-MX", volver:"« Volver al perfil", rol:"Rol:", pronto:"▶ Próximamente", pronto2:"el cortometraje se estrena pronto"
+    placeholder:"logo, 3D, video…", locale:"es-MX", volver:"« Volver al perfil", rol:"Rol:", pronto:"▶ Próximamente", pronto2:"el cortometraje se estrena pronto",
+    libro_titulo:"📖 Hojea el libro", libro_prev:"« Anterior", libro_next:"Siguiente »", libro_pag:"Página {a} / {n}", libro_falta:"Página {n}", libro_ayuda:"Arrastra la esquina de la página o usa los botones."
   },
   en: {
     buscar:"Search:", ir:"Go", nav_inicio:"Home", nav_proyectos:"Projects", nav_intereses:"Interests", nav_comentarios:"Comments", nav_contacto:"Contact",
@@ -557,7 +573,8 @@ const TEXTOS = {
     comentarios:"Comments",
     comentario:"Thanks for visiting my profile! ✨ If you liked something here or want a quote for a project, write to me. I reply fast :)",
     footer:"© 2026 Ana Victoria Ramírez Gómez · made with love and a lot of HTML",
-    placeholder:"logo, 3D, video…", locale:"en-US", volver:"« Back to profile", rol:"Role:", pronto:"▶ Coming soon", pronto2:"the short film premieres soon"
+    placeholder:"logo, 3D, video…", locale:"en-US", volver:"« Back to profile", rol:"Role:", pronto:"▶ Coming soon", pronto2:"the short film premieres soon",
+    libro_titulo:"📖 Flip through the book", libro_prev:"« Previous", libro_next:"Next »", libro_pag:"Page {a} / {n}", libro_falta:"Page {n}", libro_ayuda:"Drag the page corner or use the buttons."
   }
 };
 /* ======================  FIN DE LO QUE SE EDITA  ====================== */
@@ -621,6 +638,97 @@ const TEXTOS = {
 
   var friends = document.getElementById("friends"), entries = document.getElementById("entries"), tabs = document.getElementById("tabs");
 
+  /* ---------- Libro interactivo ---------- */
+  var LIBRO = {
+    carpeta: "",   // ✏️ carpeta (en tu repo) donde están las páginas
+    total: 31,                 // ✏️ número de páginas
+    prefijo: "Mis Primeras Constelaciones_Cuento Ilustrado_Muestra_page-",  // ✏️ parte fija del nombre
+    digitos: 4,                // page-0001 → 4
+    extension: ".jpg"
+  };
+  var bookEl = null, bookPF = null, bookIdx = 0, rutaOk = 0;
+  function pad(n, d){ return String(n).padStart(d, "0"); }
+  function rutasPagina(n){
+    var largo = LIBRO.prefijo + pad(n, LIBRO.digitos) + LIBRO.extension;
+    var corto = "page-" + pad(n, LIBRO.digitos) + LIBRO.extension;
+    var carpetas = [LIBRO.carpeta, "", "assets/Libro", "assets/libro", "img/libro", "libro"];  // "" = en la raíz del repo, junto a index.html
+    var out = [];
+    carpetas.forEach(function(c){ [largo, corto].forEach(function(f){
+      var r = (c ? c + "/" : "") + encodeURIComponent(f); if (out.indexOf(r) < 0) out.push(r);
+    }); });
+    return out;
+  }
+  function buildBook(){
+    if (bookEl) return bookEl;
+    bookEl = el("div", "libro");
+    var h = el("h5"); h.setAttribute("data-book", "titulo"); bookEl.appendChild(h);
+    var stage = el("div", "vico-book-stage"); bookEl.appendChild(stage);
+    var ctl = el("div", "libro-controles");
+    var prev = el("button"); prev.type = "button";
+    var ind = el("span"); ind.setAttribute("aria-live", "polite");
+    var next = el("button"); next.type = "button";
+    ctl.appendChild(prev); ctl.appendChild(ind); ctl.appendChild(next);
+    bookEl.appendChild(ctl);
+    var ayuda = el("small"); ayuda.setAttribute("data-book", "ayuda"); bookEl.appendChild(ayuda);
+
+    var pages = [];
+    for (var i = 1; i <= LIBRO.total; i++){
+      (function(n){
+        var page = el("div", "vico-book-page");
+        var img = document.createElement("img");
+        var rutas = rutasPagina(n), k = rutaOk;
+        img.alt = "Mis Primeras Constelaciones – " + n;
+        img.loading = n <= 4 ? "eager" : "lazy"; img.draggable = false;
+        img.addEventListener("load", function(){ rutaOk = k; });
+        img.addEventListener("error", function(){
+          k++;
+          if (k < rutas.length) { img.src = rutas[k]; return; }
+          var f = el("div", "faltante", T("libro_falta").replace("{n}", n) + "<small>" + esc((LIBRO.carpeta ? LIBRO.carpeta + "/" : "") + LIBRO.prefijo + pad(n, LIBRO.digitos) + LIBRO.extension) + "</small>");
+          page.innerHTML = ""; page.appendChild(f);
+        });
+        img.src = rutas[k];
+        page.appendChild(img); pages.push(page);
+      })(i);
+    }
+
+    function textos(){
+      bookEl.querySelector('[data-book="titulo"]').textContent = T("libro_titulo");
+      bookEl.querySelector('[data-book="ayuda"]').textContent = T("libro_ayuda");
+      prev.textContent = T("libro_prev"); next.textContent = T("libro_next");
+      ind.textContent = T("libro_pag").replace("{a}", bookIdx + 1).replace("{n}", LIBRO.total);
+    }
+    bookEl._textos = textos;
+
+    function iniciar(){
+      if (bookEl._listo) return; bookEl._listo = true;
+      if (window.St && St.PageFlip){
+        pages.forEach(function(pg){ stage.appendChild(pg); });
+        bookPF = new St.PageFlip(stage, { width:360, height:480, size:"stretch", minWidth:200, maxWidth:550, minHeight:270, maxHeight:733, showCover:true, mobileScrollSupport:false, useMouseEvents:true });
+        bookPF.loadFromHTML(pages);
+        bookPF.on("flip", function(e){ bookIdx = e.data; textos(); });
+        prev.addEventListener("click", function(){ bookPF.flipPrev(); });
+        next.addEventListener("click", function(){ bookPF.flipNext(); });
+      } else {
+        // Plan B si la librería no cargó: un visor sencillo, página por página
+        var one = el("div", "libro-simple"); stage.appendChild(one);
+        var show = function(){ one.innerHTML = ""; var pg = pages[bookIdx]; pg.style.height = "100%"; one.appendChild(pg); prev.disabled = bookIdx === 0; next.disabled = bookIdx === LIBRO.total - 1; textos(); };
+        prev.addEventListener("click", function(){ if (bookIdx > 0){ bookIdx--; show(); } });
+        next.addEventListener("click", function(){ if (bookIdx < LIBRO.total - 1){ bookIdx++; show(); } });
+        show();
+      }
+      textos();
+    }
+    // El libro se arma cuando ya es visible (la pestaña Proyectos empieza oculta y la librería necesita medir su tamaño)
+    if ("IntersectionObserver" in window){
+      var io = new IntersectionObserver(function(es){
+        if (es.some(function(e){ return e.isIntersecting && stage.offsetWidth > 0; })){ io.disconnect(); iniciar(); }
+      }, { rootMargin:"200px" });
+      io.observe(stage);
+    } else { setTimeout(iniciar, 0); }
+    textos();
+    return bookEl;
+  }
+
   function render(){
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function(n){ var v = T(n.dataset.i18n); if (v != null) n.innerHTML = v; });
@@ -661,6 +769,7 @@ const TEXTOS = {
         p.colores.forEach(function(c){ var i = el("i"); i.style.background = c; i.title = c; sw.appendChild(i); });
         body.appendChild(sw);
       }
+      if (p.libro){ var bk = buildBook(); body.appendChild(bk); bk._textos(); if (bookPF) setTimeout(function(){ try{ bookPF.update(); }catch(e){} }, 0); }
       if (p.galeria && p.galeria.length){
         var g = el("div", "gal");
         p.galeria.forEach(function(it){
